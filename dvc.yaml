@@ -1,0 +1,29 @@
+stages:
+  data:
+    cmd: uv run uo data
+    deps:
+      - configs/world.yml
+      - src/uo/world
+      - src/uo/validation/outcomes.py
+      - src/uo/validation/documents.py
+    outs:
+      - data/history.npz
+  train:
+    cmd: uv run uo train
+    deps:
+      - data/history.npz
+      - src/uo/validation/models.py
+      - src/uo/lab/lineage.py
+    outs:
+      - models/document_check.pkl
+    metrics:
+      - metrics/train.json:
+          cache: false
+  study:
+    cmd: uv run uo dev
+    deps:
+      - configs
+      - src/uo
+    outs:
+      - results/dev.json:
+          cache: false

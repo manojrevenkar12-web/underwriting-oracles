@@ -1,0 +1,65 @@
+# The simulated UK motor market. Every number the study depends on lives here, with its unit.
+# Loss and cost figures are assumptions of this simulation, not Prima's or any insurer's numbers.
+
+applications:
+  history: 24000          # P0: the status-quo era, everyone asked for every document (labelled data)
+  live: 30000             # P1: the month the designs run
+  next: 30000             # P2: the month after, when a retrained Oracle is released
+  aggregator_share: 0.75  # quotes that come from price comparison sites
+
+regions: [London, South East, Midlands, North, Scotland and Wales]
+region_share: [0.16, 0.24, 0.20, 0.27, 0.13]
+
+# Misrepresentation at sign-up. base: share of applications; loss: expected cost in GBP if a policy is bound
+# without catching it (premium shortfall, extra claims, unrecoverable claims and admin for ghost-broked policies).
+misrepresentation:
+  ncd_inflation: { base: 0.035, loss: 190 }
+  fronting:      { base: 0.11,  loss: 640 }   # share of policies that have a young named driver
+  address:       { base: 0.025, loss: 330 }
+  ghost_broking: { base: 0.006, loss: 2400 }
+
+# Documents the validations team can ask for. catches: probability a reviewer catches each misrepresentation
+# when the document is checked. deters: probability a misrepresenting applicant walks away when asked.
+documents:
+  ncd_proof:      { catches: { ncd_inflation: 0.92 },                 deters: { ncd_inflation: 0.30 } }
+  driver_check:   { catches: { fronting: 0.55 },                      deters: { fronting: 0.20 } }
+  address_proof:  { catches: { address: 0.78, ghost_broking: 0.15 }, deters: { address: 0.25 } }
+  identity_check: { catches: { ghost_broking: 0.90, address: 0.10 },  deters: { ghost_broking: 0.55 } }
+
+# The automatic reader (src/uo/validation/documents.py) is measured on generated documents each run; these are
+# the parts it cannot see: documents forged to show the declared values, and a person confirming its flags.
+reader:
+  reads: [ncd_proof, address_proof, identity_check]
+  forged: { ncd_inflation: 0.10, address: 0.12, ghost_broking: 0.25 }
+  human_confirms: 0.97
+
+friction:
+  abandon_per_document: { aggregator: 0.05, direct: 0.025 }  # honest applicants who give up, per document asked
+  lost_margin: 140         # GBP: margin over expected renewals plus the acquisition cost already paid (aggregator fee)
+review:
+  human_per_document: 4.5  # GBP of validations-team time per document reviewed by a person
+  reader_per_document: 0.3 # GBP per document read automatically
+labels:
+  discovered_later: 0.30   # share of uncaught misrepresentation that surfaces within the month (claims, cancellations)
+
+# Renewals: the book that renews during the live month.
+renewals:
+  customers: 20000
+  history_policies: 40000       # past year's book with realised claims, to train the risk-cost model
+  price_test_share: 1.0         # history renewals priced with random +-10% tests, to learn elasticity
+  claims_inflation: 0.07        # year-on-year rise in claims cost
+  market_margin: { aggregator: 0.19, direct: 0.33 }  # competitors' loading over true claims cost, by channel
+  nb_margin: 0.25               # new-business loading over estimated claims cost (expenses and profit)
+  expense_per_policy: 70        # GBP of running cost per renewed policy
+  nb_incentive: 15              # GBP cashback for new customers; ICOBS 6B counts it in the ENBP
+  price_walk_per_year: 0.06     # pre-2022 practice: extra uplift per year of tenure (counterfactual only)
+  vulnerable_share: 0.09
+
+# Held-out worlds change things nobody tuned for.
+shocks:
+  heldout:
+    ghost_broking_rate_x: 3.0           # ghost broking surge (UK cases rose ~50% in two years)
+    ghost_broking_new_signature: true   # aged email accounts and social-media referrals instead of new emails
+    fronting_rate_x: 1.3
+    claims_inflation: 0.11
+    aggregator_share: 0.82

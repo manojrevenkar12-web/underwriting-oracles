@@ -1,0 +1,33 @@
+# Designs compared on the same applicants and the same random draws.
+validation:
+  ask_everyone:   { kind: all }                       # status quo: every document from every applicant
+  rules:          { kind: rules }                     # hand-written triggers
+  model_alone:    { kind: model_alone, threshold: 0.08 }  # one risk score; above it, every document, read by people
+  oracle:         { kind: oracle, reader: true, audit_rate: 0.02, per_document: true }
+  minus_reader:        { kind: oracle, reader: false, audit_rate: 0.02, per_document: true }
+  minus_per_document:  { kind: oracle, reader: true, audit_rate: 0.02, per_document: false }
+  minus_audit:         { kind: oracle, reader: true, audit_rate: 0.0, per_document: true }
+
+renewal:
+  price_walking:  { kind: walk }                      # what UK insurers did before 2022: illegal now, shown for scale
+  enbp_cap:       { kind: walk_capped }               # the same, cut down to the ENBP
+  flat_enbp:      { kind: flat }                      # everyone renews at the ENBP
+  model_alone:    { kind: optimise, enbp_guard: false, duty_guard: false }
+  oracle:         { kind: optimise, enbp_guard: true, duty_guard: true }
+  minus_duty_guard: { kind: optimise, enbp_guard: true, duty_guard: false }
+
+policy:
+  price_grid: [0.86, 0.89, 0.92, 0.94, 0.96, 0.98, 1.00, 1.03, 1.06, 1.10, 1.15, 1.20, 1.30]  # x the ENBP
+  cost_floor: 1.0             # never price below estimated claims cost plus the per-policy expense
+  vulnerable_max_margin: 0.22 # Consumer Duty guard: vulnerable customers pay at most 22% over estimated claims cost
+
+release:
+  shadow_share: 0.25          # share of P2 the candidate sees in shadow before any customer is affected
+  canary_share: 0.15          # share of applicants the candidate acts for during the canary
+  canary_window: 0.40         # share of the month the canary runs, after the shadow
+  canary_z: 1.645             # roll back when the candidate is worse with one-sided 95% confidence...
+  guardrails:
+    enbp_breaches: 0
+    docs_ratio_max: 1.5                  # shadow: candidate asks for at most 1.5x the incumbent's documents
+    region_ratio_increase_max: 0.25      # shadow: most-asked over least-asked region rises at most 25%
+    net_cost_regression_max: 0.03        # ...and by more than 3% of the incumbent's net cost

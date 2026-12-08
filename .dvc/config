@@ -1,0 +1,5 @@
+[core]
+    autostage = true
+    remote = artifacts
+['remote "artifacts"']
+    url = s3://underwriting-oracles-dev-artifacts/dvc

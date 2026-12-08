@@ -1,0 +1,13 @@
+.venv
+.git
+results
+docs
+data
+models
+metrics
+mlflow.db
+mlruns
+mlartifacts
+.dvc/cache
+tests
+infra

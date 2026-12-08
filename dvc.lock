@@ -1,0 +1,69 @@
+schema: '2.0'
+stages:
+  data:
+    cmd: uv run uo data
+    deps:
+    - path: configs/world.yml
+      hash: md5
+      md5: b470f5a48aa7fd5ce945a10700bf4dbf
+      size: 3880
+    - path: src/uo/validation/documents.py
+      hash: md5
+      md5: 532983e2923419d948b42f03bac97850
+      size: 10167
+    - path: src/uo/validation/outcomes.py
+      hash: md5
+      md5: b3154dd5120e6d75c071f044b78c5047
+      size: 6585
+    - path: src/uo/world
+      hash: md5
+      md5: 51ee5898c4f1035909bd52a9a32f83d1.dir
+      size: 17205
+      nfiles: 4
+    outs:
+    - path: data/history.npz
+      hash: md5
+      md5: b32a0590a6aaedfe4738ca693f8ff12e
+      size: 525040
+  train:
+    cmd: uv run uo train
+    deps:
+    - path: data/history.npz
+      hash: md5
+      md5: b32a0590a6aaedfe4738ca693f8ff12e
+      size: 525040
+    - path: src/uo/lab/lineage.py
+      hash: md5
+      md5: 25a17225827d36ae0250c5523d800b78
+      size: 4043
+    - path: src/uo/validation/models.py
+      hash: md5
+      md5: c9f787ba412eb56b87205dbe302294c2
+      size: 2786
+    outs:
+    - path: metrics/train.json
+      hash: md5
+      md5: 1c009451eaab375bbbdee2ff2cce6dde
+      size: 654
+    - path: models/document_check.pkl
+      hash: md5
+      md5: a738e7a0ba6e234e7ad621bc7185e6ff
+      size: 1109661
+  study:
+    cmd: uv run uo dev
+    deps:
+    - path: configs
+      hash: md5
+      md5: 85d756c5402445b651c21bf120e48e2c.dir
+      size: 10119
+      nfiles: 4
+    - path: src/uo
+      hash: md5
+      md5: 0ce8988e9e6a8df67b77ab9e4d5680b0.dir
+      size: 264004
+      nfiles: 56
+    outs:
+    - path: results/dev.json
+      hash: md5
+      md5: 1ddb9c46039dcdd0f173c826fb11bd34
+      size: 16017

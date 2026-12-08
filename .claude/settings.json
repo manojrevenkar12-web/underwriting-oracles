@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run pytest:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(uv run pyright:*)",
+      "Bash(uv run uo dev)",
+      "Bash(uv run uo claims)",
+      "Bash(uv run uo readme)",
+      "Bash(uv run dvc repro:*)"
+    ],
+    "deny": [
+      "Bash(uv run uo heldout:*)",
+      "Bash(wget:*)",
+      "Read(./.env)",
+      "Edit(./results/heldout.json)",
+      "Edit(./results/heldout.lock)",
+      "Edit(./README.md)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Edit|Write|MultiEdit|Bash", "hooks": [{"type": "command", "command": "python3 tools/hooks/guard.py"}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "Edit|Write|MultiEdit", "hooks": [{"type": "command", "command": "python3 tools/hooks/after_edit.py"}]}
+    ]
+  }
+}

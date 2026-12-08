@@ -1,0 +1,88 @@
+written: "2026-12-08, from results/dev.json (hash ca7b467ec757586f), before any held-out run on seeds 211-213"
+note: >
+  Predictions for the held-out worlds. They differ from dev in ways nothing was tuned for: ghost broking is three
+  times as common and has a new signature (aged email accounts, social-media leads, night-time quotes) that the
+  v1 model never saw; fronting is 30% more common; claims inflation is 11% while pricing assumes 7%; and 82% of
+  quotes come from comparison sites. Seeds 101-103 were touched by a smoke run during development with earlier
+  settings and were retired unused; see docs/HELDOUT_LOG.md.
+claims:
+  - id: cut_vs_status_quo
+    text: The document-check Oracle's net cost is at least 25% below asking everyone for everything
+    metric: derived.net_cost_cut_vs_ask_everyone
+    op: ">="
+    value: 0.25
+  - id: beats_rules
+    text: The Oracle saves money against hand-written rules (lower 95% bound of the saving above zero)
+    metric: saving_vs_rules.1
+    op: ">"
+    value: 0
+  - id: beats_model_alone
+    text: The Oracle saves money against one risk score that asks for every document (lower 95% bound above zero)
+    metric: saving_vs_model_alone.1
+    op: ">"
+    value: 0
+  - id: fewer_honest_asked
+    text: At most 60% of honest applicants are asked for any document (the status quo asks all of them)
+    metric: derived.honest_asked_share_oracle
+    op: "<="
+    value: 0.60
+  - id: reader_cost
+    text: The reader cuts review cost per document by at least 50%
+    metric: derived.review_cost_per_document_cut
+    op: ">="
+    value: 0.50
+  - id: reader_clears
+    text: The reader clears at least 95% of honest documents of every type without a person
+    metric: derived.reader_min_honest_clear
+    op: ">="
+    value: 0.95
+  - id: ghost_broking
+    text: The Oracle stops at least half of ghost-broked applications, despite a signature its model never saw
+    metric: derived.ghost_broking_stopped_share_oracle
+    op: ">="
+    value: 0.50
+  - id: uncalibrated_harm
+    text: Swapping in the uncalibrated candidate at once costs at least 15% more than keeping v1
+    metric: derived.uncalibrated_swap_regression
+    op: ">="
+    value: 0.15
+  - id: shadow_stops_it
+    text: The shadow stage stops the uncalibrated candidate in all three worlds
+    metric: derived.uncalibrated_stopped_in_shadow_worlds
+    op: "=="
+    value: 3
+  - id: release_protects
+    text: Releasing the uncalibrated candidate through shadow and canary costs at most 1% more than keeping v1
+    metric: derived.release_uncalibrated_vs_keep
+    op: "<="
+    value: 0.01
+  - id: retrain_helps
+    text: Retraining on the live month's labels cuts next month's net cost by at least 2%
+    metric: derived.v2_gain_over_v1
+    op: ">="
+    value: 0.02
+  - id: audits_help
+    text: A model retrained with random audits costs no more next month than one retrained without them
+    metric: derived.audit_value_in_p2
+    op: ">="
+    value: 0
+  - id: enbp_zero
+    text: No renewal price from the Oracle is above the ENBP
+    metric: derived.renewal_enbp_breaches_oracle
+    op: "=="
+    value: 0
+  - id: enbp_model_alone
+    text: A margin-maximising model without the guard would breach the ENBP for at least half of renewals
+    metric: derived.renewal_enbp_breach_share_model_alone
+    op: ">="
+    value: 0.50
+  - id: duty
+    text: Vulnerable customers who renew pay on average at most 22% over their true claims cost
+    metric: derived.renewal_vulnerable_margin_ratio_oracle
+    op: "<="
+    value: 0.22
+  - id: renewal_margin
+    text: The renewal Oracle still makes a positive margin per renewal offered when claims inflation is underestimated
+    metric: derived.renewal_margin_per_renewal_oracle
+    op: ">"
+    value: 0

@@ -1,0 +1,130 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint, types, tests (unit, Hypothesis, BDD, service)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests tools
+      - run: uv run ruff format --check src tests tools
+      - run: uv run pyright
+      - run: uv run pytest -q
+
+  rabbitmq:
+    name: Events reach a real RabbitMQ
+    runs-on: ubuntu-latest
+    services:
+      rabbitmq:
+        image: rabbitmq:3.13
+        ports: ["5672:5672"]
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      RABBITMQ_URL: amqp://guest:guest@localhost:5672/%2F
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run pytest -q -m integration -rs
+      - name: The service publishes to the broker
+        run: |
+          uv run uo serve --port 8080 > service.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8080/healthz && break; sleep 2; done
+          curl -sf localhost:8080/v1/renewals/price -H 'content-type: application/json' \
+            -d '{"policy_id":"P-1","age":81,"ncd":9,"band":4,"vehicle_group":12,"mileage_k":6,"region":3,"tenure":8,"vulnerable":true,"aggregator":false,"previous_price":900}'
+          tail -3 service.log
+
+  reproduce:
+    name: Results reproduce, README is current, held-out runs once
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: Rerun the dev study
+        run: |
+          want=$(python3 -c "import json; print(json.load(open('results/dev.json'))['hash'])")
+          got=$(uv run uo dev | awk '{print $3}')
+          echo "committed $want, reproduced $got"
+          test "$want" = "$got"
+      - name: README and charts are generated from the results
+        run: |
+          uv run uo readme
+          git diff --exit-code README.md docs/charts results/dev.json
+      - name: Held-out refuses a second run
+        run: |
+          if [ -f results/heldout.lock ]; then
+            set +e; uv run uo heldout; code=$?; set -e
+            echo "second held-out run exited $code"; test "$code" = "2"
+            git diff --exit-code results/
+          else
+            echo "held-out not run yet"
+          fi
+      - run: uv run uo claims > /dev/null
+
+  lineage:
+    name: DVC pipeline and MLflow registry
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --extra lineage
+      - run: uv run dvc repro train
+      - name: The registered candidate carries its data hash
+        run: |
+          uv run python - <<'PY'
+          import json, mlflow
+          mlflow.set_tracking_uri("sqlite:///mlflow.db")
+          mv = mlflow.MlflowClient().get_model_version_by_alias("document_check", "candidate")
+          want = json.load(open("metrics/train.json"))["data_hash"]
+          assert mv.tags["data_hash"] == want, (mv.tags, want)
+          print("candidate version", mv.version, "data hash", want)
+          PY
+
+  terraform:
+    name: Terraform validates
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
+
+  docker:
+    name: Container builds and serves
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t uo .
+      - name: Smoke test
+        run: |
+          docker run -d --name uo -p 8080:8080 uo
+          for i in $(seq 1 60); do curl -sf localhost:8080/healthz && break; sleep 2; done
+          curl -sf localhost:8080/v1/applications/document-check -H 'content-type: application/json' \
+            -d '{"application_id":"A-1","age":23,"years_licensed":4,"declared_ncd":4,"postcode_band":3,"vehicle_group":30,"mileage_k":12,"aggregator":true,"region":0,"email_age_days":5,"device_quotes":7,"requotes":2,"card_mismatch":true,"credit_header_match":false}' \
+            | python3 -c "import json,sys; r=json.load(sys.stdin); assert r['documents'], r; print(r['documents'])"
+          docker logs uo | tail -3

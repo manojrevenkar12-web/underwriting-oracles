@@ -1,0 +1,23 @@
+{
+ "auc_address": 0.7639490665908365,
+ "auc_fronting": 0.9474918919673354,
+ "auc_ghost_broking": 0.8210610887547507,
+ "auc_ncd_inflation": 0.8645470498412818,
+ "base_rate_address": 0.0256,
+ "base_rate_fronting": 0.015033333333333333,
+ "base_rate_ghost_broking": 0.006,
+ "base_rate_ncd_inflation": 0.0352,
+ "data_hash": "13929b15f3cdb94b",
+ "mean_p_address": 0.01667093175134753,
+ "mean_p_fronting": 0.008732068390638802,
+ "mean_p_ghost_broking": 0.0038002736784874818,
+ "mean_p_ncd_inflation": 0.024934797641695292,
+ "positives": {
+  "address": 323,
+  "fronting": 169,
+  "ghost_broking": 53,
+  "ncd_inflation": 461
+ },
+ "rows": 19648,
+ "version": "v1"
+}

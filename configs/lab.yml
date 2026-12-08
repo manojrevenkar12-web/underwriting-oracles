@@ -1,0 +1,4 @@
+seeds:
+  dev: [1, 2, 3]
+  heldout: [211, 212, 213]  # 101-103 were touched by a development smoke run, so they were retired unused
+bootstrap: 1000
