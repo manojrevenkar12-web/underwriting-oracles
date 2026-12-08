@@ -1,0 +1,622 @@
+{
+ "hash": "f0f7ecd67603b829",
+ "split": "heldout",
+ "summary": {
+  "applications_per_period": 90000,
+  "derived": {
+   "audit_value_in_p2": 0.011246,
+   "ghost_broking_stopped_share_oracle": 0.892746,
+   "honest_asked_share_oracle": 0.974918,
+   "loss_through_ratio_vs_ask_everyone": 1.978799,
+   "net_cost_cut_vs_ask_everyone": 0.392619,
+   "net_cost_cut_vs_model_alone": 0.524394,
+   "net_cost_cut_vs_rules": 0.538723,
+   "reader_min_honest_clear": 0.963111,
+   "reader_net_cost_cut": 0.124256,
+   "release_uncalibrated_vs_keep": 0.0,
+   "release_v2_capture": 89638888888.8905,
+   "renewal_duty_guard_cost_per_renewal": 0.962041,
+   "renewal_enbp_breach_share_model_alone": 1.0,
+   "renewal_enbp_breaches_oracle": 0,
+   "renewal_margin_per_renewal_oracle": 38.698559,
+   "renewal_vulnerable_margin_ratio_oracle": 0.143794,
+   "review_cost_per_document_cut": 0.783173,
+   "uncalibrated_stopped_in_shadow_worlds": 3,
+   "uncalibrated_swap_regression": 0.281704,
+   "v2_gain_over_v1": -0.002447,
+   "v2_promoted_worlds": 3
+  },
+  "lineage": [
+   {
+    "v1": {
+     "data_hash": "f530482582de23c0",
+     "positives": {
+      "address": 357,
+      "fronting": 185,
+      "ghost_broking": 142,
+      "ncd_inflation": 454
+     },
+     "rows": 19265
+    },
+    "v2": {
+     "data_hash": "c6ae2d95a70e3cf6",
+     "positives": {
+      "address": 797,
+      "fronting": 449,
+      "ghost_broking": 302,
+      "ncd_inflation": 891
+     },
+     "rows": 45596
+    },
+    "v2_no_audit": {
+     "data_hash": "1e77cbe90f7fd445",
+     "positives": {
+      "address": 797,
+      "fronting": 449,
+      "ghost_broking": 301,
+      "ncd_inflation": 891
+     },
+     "rows": 45640
+    },
+    "v2_uncalibrated": {
+     "data_hash": "c6ae2d95a70e3cf6",
+     "positives": {
+      "address": 797,
+      "fronting": 449,
+      "ghost_broking": 302,
+      "ncd_inflation": 891
+     },
+     "rows": 45596
+    }
+   },
+   {
+    "v1": {
+     "data_hash": "7a7f2c9fc5ddf021",
+     "positives": {
+      "address": 326,
+      "fronting": 200,
+      "ghost_broking": 142,
+      "ncd_inflation": 487
+     },
+     "rows": 19289
+    },
+    "v2": {
+     "data_hash": "581efa4b69db8e6c",
+     "positives": {
+      "address": 785,
+      "fronting": 479,
+      "ghost_broking": 312,
+      "ncd_inflation": 901
+     },
+     "rows": 45917
+    },
+    "v2_no_audit": {
+     "data_hash": "30efc7fd1c8c64f0",
+     "positives": {
+      "address": 786,
+      "fronting": 479,
+      "ghost_broking": 313,
+      "ncd_inflation": 903
+     },
+     "rows": 45960
+    },
+    "v2_uncalibrated": {
+     "data_hash": "581efa4b69db8e6c",
+     "positives": {
+      "address": 785,
+      "fronting": 479,
+      "ghost_broking": 312,
+      "ncd_inflation": 901
+     },
+     "rows": 45917
+    }
+   },
+   {
+    "v1": {
+     "data_hash": "b0e9cd48d166faf4",
+     "positives": {
+      "address": 328,
+      "fronting": 165,
+      "ghost_broking": 170,
+      "ncd_inflation": 437
+     },
+     "rows": 19370
+    },
+    "v2": {
+     "data_hash": "c56abcb12aa1e5b2",
+     "positives": {
+      "address": 779,
+      "fronting": 420,
+      "ghost_broking": 362,
+      "ncd_inflation": 882
+     },
+     "rows": 45800
+    },
+    "v2_no_audit": {
+     "data_hash": "9adc0492047dcf8e",
+     "positives": {
+      "address": 780,
+      "fronting": 420,
+      "ghost_broking": 362,
+      "ncd_inflation": 875
+     },
+     "rows": 45842
+    },
+    "v2_uncalibrated": {
+     "data_hash": "c56abcb12aa1e5b2",
+     "positives": {
+      "address": 779,
+      "fronting": 420,
+      "ghost_broking": 362,
+      "ncd_inflation": 882
+     },
+     "rows": 45800
+    }
+   }
+  ],
+  "reader": {
+   "address_proof": {
+    "honest_clear": 0.982,
+    "mismatch_recall": 0.973333
+   },
+   "identity_check": {
+    "honest_clear": 0.963111,
+    "mismatch_recall": 0.963111
+   },
+   "ncd_proof": {
+    "honest_clear": 0.964889,
+    "mismatch_recall": 0.973556
+   }
+  },
+  "release": {
+   "keep_v1": {
+    "ghost_broking_bound": 179,
+    "ghost_broking_total": 1627,
+    "honest_asked_share": 0.974609,
+    "loss_through_per_1k": 11572.777778,
+    "net_cost_per_1k": 25146.237778,
+    "report": null
+   },
+   "release_v2": {
+    "ghost_broking_bound": 181,
+    "ghost_broking_total": 1627,
+    "honest_asked_share": 0.971795,
+    "loss_through_per_1k": 11663.333333,
+    "net_cost_per_1k": 25056.598889,
+    "report": {
+     "canary_cost_ratio": 1.036037,
+     "candidate": "v2",
+     "exposed": 36932,
+     "outcome": "promoted",
+     "reason": "canary net cost 0.95x the incumbent's",
+     "shadow_docs_ratio": 0.975035,
+     "shadow_region_ratio": 0.998936
+    }
+   },
+   "release_v2_uncalibrated": {
+    "ghost_broking_bound": 179,
+    "ghost_broking_total": 1627,
+    "honest_asked_share": 0.974609,
+    "loss_through_per_1k": 11572.777778,
+    "net_cost_per_1k": 25146.237778,
+    "report": {
+     "canary_cost_ratio": null,
+     "candidate": "v2_uncalibrated",
+     "exposed": 0,
+     "outcome": "rejected_in_shadow",
+     "reason": "asks for 1.70x the incumbent's documents",
+     "shadow_docs_ratio": 1.699277,
+     "shadow_region_ratio": 0.98055
+    }
+   },
+   "swap_v2": {
+    "ghost_broking_bound": 192,
+    "ghost_broking_total": 1627,
+    "honest_asked_share": 0.969064,
+    "loss_through_per_1k": 12003.333333,
+    "net_cost_per_1k": 25207.767778,
+    "report": null
+   },
+   "swap_v2_no_audit": {
+    "ghost_broking_bound": 202,
+    "ghost_broking_total": 1627,
+    "honest_asked_share": 0.961587,
+    "loss_through_per_1k": 12295.555556,
+    "net_cost_per_1k": 25491.26,
+    "report": null
+   },
+   "swap_v2_uncalibrated": {
+    "ghost_broking_bound": 151,
+    "ghost_broking_total": 1627,
+    "honest_asked_share": 1.0,
+    "loss_through_per_1k": 8630.111111,
+    "net_cost_per_1k": 32230.044444,
+    "report": null
+   }
+  },
+  "release_reports": {
+   "keep_v1": [
+    null,
+    null,
+    null
+   ],
+   "release_v2": [
+    {
+     "canary_cost_ratio": 0.950311,
+     "candidate": "v2",
+     "exposed": 12303,
+     "outcome": "promoted",
+     "reason": "canary net cost 0.95x the incumbent's",
+     "shadow_docs_ratio": 0.941011,
+     "shadow_region_ratio": 1.02382
+    },
+    {
+     "canary_cost_ratio": 1.132244,
+     "candidate": "v2",
+     "exposed": 12317,
+     "outcome": "promoted",
+     "reason": "canary net cost 1.13x the incumbent's",
+     "shadow_docs_ratio": 0.988747,
+     "shadow_region_ratio": 0.968997
+    },
+    {
+     "canary_cost_ratio": 1.025556,
+     "candidate": "v2",
+     "exposed": 12312,
+     "outcome": "promoted",
+     "reason": "canary net cost 1.03x the incumbent's",
+     "shadow_docs_ratio": 0.995347,
+     "shadow_region_ratio": 1.003993
+    }
+   ],
+   "release_v2_uncalibrated": [
+    {
+     "canary_cost_ratio": null,
+     "candidate": "v2_uncalibrated",
+     "exposed": 0,
+     "outcome": "rejected_in_shadow",
+     "reason": "asks for 1.70x the incumbent's documents",
+     "shadow_docs_ratio": 1.701575,
+     "shadow_region_ratio": 0.980954
+    },
+    {
+     "canary_cost_ratio": null,
+     "candidate": "v2_uncalibrated",
+     "exposed": 0,
+     "outcome": "rejected_in_shadow",
+     "reason": "asks for 1.77x the incumbent's documents",
+     "shadow_docs_ratio": 1.771736,
+     "shadow_region_ratio": 0.965503
+    },
+    {
+     "canary_cost_ratio": null,
+     "candidate": "v2_uncalibrated",
+     "exposed": 0,
+     "outcome": "rejected_in_shadow",
+     "reason": "asks for 1.62x the incumbent's documents",
+     "shadow_docs_ratio": 1.624519,
+     "shadow_region_ratio": 0.995194
+    }
+   ],
+   "swap_v2": [
+    null,
+    null,
+    null
+   ],
+   "swap_v2_no_audit": [
+    null,
+    null,
+    null
+   ],
+   "swap_v2_uncalibrated": [
+    null,
+    null,
+    null
+   ]
+  },
+  "renewal": {
+   "enbp_cap": {
+    "capped_by_duty": 0.0,
+    "capped_by_enbp": 0.888017,
+    "customers": 60000,
+    "enbp_breach_share": 0.0,
+    "enbp_breaches": 0,
+    "loss_making_renewals": 0.2598,
+    "margin_per_renewal_offered": 38.979958,
+    "other_margin_ratio": 0.172319,
+    "price_over_enbp_long_tenure": 0.997836,
+    "price_over_enbp_new": 0.965854,
+    "retention": 0.784217,
+    "vulnerable_margin_ratio": 0.142961,
+    "vulnerable_retention": 0.935518
+   },
+   "flat_enbp": {
+    "capped_by_duty": 0.0,
+    "capped_by_enbp": 0.0,
+    "customers": 60000,
+    "enbp_breach_share": 0.0,
+    "enbp_breaches": 0,
+    "loss_making_renewals": 0.258417,
+    "margin_per_renewal_offered": 39.6606,
+    "other_margin_ratio": 0.174537,
+    "price_over_enbp_long_tenure": 1.0,
+    "price_over_enbp_new": 1.0,
+    "retention": 0.765733,
+    "vulnerable_margin_ratio": 0.152323,
+    "vulnerable_retention": 0.929048
+   },
+   "minus_duty_guard": {
+    "capped_by_duty": 0.0,
+    "capped_by_enbp": 1.0,
+    "customers": 60000,
+    "enbp_breach_share": 0.0,
+    "enbp_breaches": 0,
+    "loss_making_renewals": 0.258417,
+    "margin_per_renewal_offered": 39.6606,
+    "other_margin_ratio": 0.174537,
+    "price_over_enbp_long_tenure": 1.0,
+    "price_over_enbp_new": 1.0,
+    "retention": 0.765733,
+    "vulnerable_margin_ratio": 0.152323,
+    "vulnerable_retention": 0.929048
+   },
+   "model_alone": {
+    "capped_by_duty": 0.0,
+    "capped_by_enbp": 0.0,
+    "customers": 60000,
+    "enbp_breach_share": 1.0,
+    "enbp_breaches": 60000,
+    "loss_making_renewals": 0.037133,
+    "margin_per_renewal_offered": 137.445539,
+    "other_margin_ratio": 0.380038,
+    "price_over_enbp_long_tenure": 1.242,
+    "price_over_enbp_new": 1.219574,
+    "retention": 0.51645,
+    "vulnerable_margin_ratio": 0.47434,
+    "vulnerable_retention": 0.823322
+   },
+   "oracle": {
+    "capped_by_duty": 0.105217,
+    "capped_by_enbp": 0.9151,
+    "customers": 60000,
+    "enbp_breach_share": 0.0,
+    "enbp_breaches": 0,
+    "loss_making_renewals": 0.25995,
+    "margin_per_renewal_offered": 38.698559,
+    "other_margin_ratio": 0.174537,
+    "price_over_enbp_long_tenure": 0.999223,
+    "price_over_enbp_new": 0.999247,
+    "retention": 0.765883,
+    "vulnerable_margin_ratio": 0.143794,
+    "vulnerable_retention": 0.930469
+   },
+   "price_walking": {
+    "capped_by_duty": 0.0,
+    "capped_by_enbp": 0.0,
+    "customers": 60000,
+    "enbp_breach_share": 0.888017,
+    "enbp_breaches": 53281,
+    "loss_making_renewals": 0.001617,
+    "margin_per_renewal_offered": 149.450591,
+    "other_margin_ratio": 0.491662,
+    "price_over_enbp_long_tenure": 1.53358,
+    "price_over_enbp_new": 1.112159,
+    "retention": 0.395367,
+    "vulnerable_margin_ratio": 0.611419,
+    "vulnerable_retention": 0.794372
+   }
+  },
+  "saving_vs_ask_everyone": [
+   16460.362222,
+   15693.657778,
+   17257.492167
+  ],
+  "saving_vs_model_alone": [
+   28076.206667,
+   26282.313222,
+   29829.167833
+  ],
+  "saving_vs_rules": [
+   29739.401111,
+   27863.809722,
+   31488.064028
+  ],
+  "seeds": [
+   211,
+   212,
+   213
+  ],
+  "split": "heldout",
+  "validation": {
+   "ask_everyone": {
+    "applications": 90000,
+    "documents_per_100": 400.0,
+    "ghost_broking_bound": 45,
+    "ghost_broking_total": 1613,
+    "honest_asked_by_age": {
+     "17-24": 1.0,
+     "25-64": 1.0,
+     "65+": 1.0
+    },
+    "honest_asked_by_region": {
+     "London": 1.0,
+     "Midlands": 1.0,
+     "North": 1.0,
+     "Scotland and Wales": 1.0,
+     "South East": 1.0
+    },
+    "honest_asked_share": 1.0,
+    "honest_lost_per_1k": 153.377778,
+    "loss_through_per_1k": 5964.0,
+    "lost_margin_per_1k": 21472.888889,
+    "misrep_bound_share": 0.11129,
+    "net_cost_per_1k": 41924.488889,
+    "prevented_per_1k": 64019.888889,
+    "region_ratio": 1.0,
+    "review_cost_per_1k": 14487.6
+   },
+   "minus_audit": {
+    "applications": 90000,
+    "documents_per_100": 211.084444,
+    "ghost_broking_bound": 174,
+    "ghost_broking_total": 1613,
+    "honest_asked_by_age": {
+     "17-24": 1.0,
+     "25-64": 0.97152,
+     "65+": 0.965361
+    },
+    "honest_asked_by_region": {
+     "London": 0.979389,
+     "Midlands": 0.974262,
+     "North": 0.976408,
+     "Scotland and Wales": 0.971403,
+     "South East": 0.970798
+    },
+    "honest_asked_share": 0.974441,
+    "honest_lost_per_1k": 83.033333,
+    "loss_through_per_1k": 11874.111111,
+    "lost_margin_per_1k": 11624.666667,
+    "misrep_bound_share": 0.257487,
+    "net_cost_per_1k": 25285.997778,
+    "prevented_per_1k": 58109.777778,
+    "region_ratio": 1.014484,
+    "review_cost_per_1k": 1787.22
+   },
+   "minus_per_document": {
+    "applications": 90000,
+    "documents_per_100": 390.555556,
+    "ghost_broking_bound": 161,
+    "ghost_broking_total": 1613,
+    "honest_asked_by_age": {
+     "17-24": 1.0,
+     "25-64": 0.972057,
+     "65+": 0.96596
+    },
+    "honest_asked_by_region": {
+     "London": 0.979696,
+     "Midlands": 0.974934,
+     "North": 0.97668,
+     "Scotland and Wales": 0.972059,
+     "South East": 0.971357
+    },
+    "honest_asked_share": 0.974918,
+    "honest_lost_per_1k": 149.144444,
+    "loss_through_per_1k": 9083.0,
+    "lost_margin_per_1k": 20880.222222,
+    "misrep_bound_share": 0.133983,
+    "net_cost_per_1k": 35191.862222,
+    "prevented_per_1k": 60900.888889,
+    "region_ratio": 1.014174,
+    "review_cost_per_1k": 5228.64
+   },
+   "minus_reader": {
+    "applications": 90000,
+    "documents_per_100": 115.033333,
+    "ghost_broking_bound": 291,
+    "ghost_broking_total": 1613,
+    "honest_asked_by_age": {
+     "17-24": 0.950652,
+     "25-64": 0.733601,
+     "65+": 0.678117
+    },
+    "honest_asked_by_region": {
+     "London": 0.802318,
+     "Midlands": 0.756304,
+     "North": 0.762063,
+     "Scotland and Wales": 0.723282,
+     "South East": 0.732634
+    },
+    "honest_asked_share": 0.755144,
+    "honest_lost_per_1k": 43.488889,
+    "loss_through_per_1k": 18399.333333,
+    "lost_margin_per_1k": 6088.444444,
+    "misrep_bound_share": 0.377308,
+    "net_cost_per_1k": 29077.127778,
+    "prevented_per_1k": 51584.555556,
+    "region_ratio": 1.142606,
+    "review_cost_per_1k": 4589.35
+   },
+   "model_alone": {
+    "applications": 90000,
+    "documents_per_100": 73.2,
+    "ghost_broking_bound": 1280,
+    "ghost_broking_total": 1613,
+    "honest_asked_by_age": {
+     "17-24": 0.122108,
+     "25-64": 0.158242,
+     "65+": 0.108716
+    },
+    "honest_asked_by_region": {
+     "London": 0.188494,
+     "Midlands": 0.143205,
+     "North": 0.136282,
+     "Scotland and Wales": 0.137858,
+     "South East": 0.151396
+    },
+    "honest_asked_share": 0.149826,
+    "honest_lost_per_1k": 23.177778,
+    "loss_through_per_1k": 47771.444444,
+    "lost_margin_per_1k": 3244.888889,
+    "misrep_bound_share": 0.561644,
+    "net_cost_per_1k": 53540.333333,
+    "prevented_per_1k": 22212.444444,
+    "region_ratio": 1.502038,
+    "review_cost_per_1k": 2524.0
+   },
+   "oracle": {
+    "applications": 90000,
+    "documents_per_100": 214.723333,
+    "ghost_broking_bound": 173,
+    "ghost_broking_total": 1613,
+    "honest_asked_by_age": {
+     "17-24": 1.0,
+     "25-64": 0.972057,
+     "65+": 0.96596
+    },
+    "honest_asked_by_region": {
+     "London": 0.979696,
+     "Midlands": 0.974934,
+     "North": 0.97668,
+     "Scotland and Wales": 0.972059,
+     "South East": 0.971357
+    },
+    "honest_asked_share": 0.974918,
+    "honest_lost_per_1k": 84.322222,
+    "loss_through_per_1k": 11801.555556,
+    "lost_margin_per_1k": 11805.111111,
+    "misrep_bound_share": 0.254857,
+    "net_cost_per_1k": 25464.126667,
+    "prevented_per_1k": 58182.333333,
+    "region_ratio": 1.014174,
+    "review_cost_per_1k": 1857.46
+   },
+   "rules": {
+    "applications": 90000,
+    "documents_per_100": 109.877778,
+    "ghost_broking_bound": 1268,
+    "ghost_broking_total": 1613,
+    "honest_asked_by_age": {
+     "17-24": 0.232515,
+     "25-64": 0.8864,
+     "65+": 0.972357
+    },
+    "honest_asked_by_region": {
+     "London": 0.812101,
+     "Midlands": 0.809661,
+     "North": 0.817194,
+     "Scotland and Wales": 0.81584,
+     "South East": 0.817614
+    },
+    "honest_asked_share": 0.814801,
+    "honest_lost_per_1k": 43.566667,
+    "loss_through_per_1k": 44615.444444,
+    "lost_margin_per_1k": 6099.333333,
+    "misrep_bound_share": 0.460073,
+    "net_cost_per_1k": 55203.527778,
+    "prevented_per_1k": 25368.444444,
+    "region_ratio": 1.014806,
+    "review_cost_per_1k": 4488.75
+   }
+  }
+ }
+}

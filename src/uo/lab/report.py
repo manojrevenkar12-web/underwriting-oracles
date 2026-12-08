@@ -38,6 +38,12 @@ BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00a888", "#f2a600"
 FONT = 'font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"'
 
 
+def _obs(v: float | None) -> str:
+    if v is None:
+        return "–"
+    return f"{v:,.0f}" if abs(v) >= 1000 else f"{v:.4g}"
+
+
 def gbp(x: float) -> str:
     return f"£{x:,.0f}"
 
@@ -199,7 +205,7 @@ def write(root: Path) -> None:
     ctable = "\n".join(
         ["| Claim | Threshold | Observed | Held |", "|---|---:|---:|:---:|"]
         + [
-            f"| {c['text']} | {c['op']} {c['value']} | {'–' if c['observed'] is None else f'{c["observed"]:.4g}'} | {'yes' if c['held'] else 'no'} |"
+            f"| {c['text']} | {c['op']} {c['value']} | {_obs(c['observed'])} | {'yes' if c['held'] else 'no'} |"
             for c in claims
         ]
     )
@@ -326,14 +332,43 @@ def write(root: Path) -> None:
     (root / "README.md").write_text(out)
 
 
+# Read after the held-out run, from numbers already in this README. They explain; they change no result.
+NOTES = {
+    "fewer_honest_asked": lambda s: (
+        f"Ghost broking is three times as common in these worlds, so an identity check is worth its friction for "
+        f"almost everyone. The Oracle asked {pct(s['validation']['oracle']['honest_asked_share'], 0)} of honest "
+        f"applicants for something, but {s['validation']['oracle']['documents_per_100']:.0f} documents per 100 "
+        f"applications against the status quo's 400, and it still cost "
+        f"{pct(s['derived']['net_cost_cut_vs_ask_everyone'], 0)} less. The 60% bar was set on dev's fraud rates. "
+        f"The rule did what its costs told it to; the claim was too tight for a world with more fraud."
+    ),
+    "retrain_helps": lambda s: (
+        "The held-out shocks apply to every month of a world, the history month included, so v1 was already "
+        "trained on the new ghost-broking pattern and there was nothing new for v2 to learn. The study design "
+        "did not test what the claim meant to test: a pattern that appears after the model is trained. "
+        "The claim `ghost_broking` says the model 'never saw' the new signature; for the same reason that "
+        "wording is wrong, though the number it predicted held."
+    ),
+}
+
+
 def _findings(s: dict[str, Any], claims: list[dict[str, Any]], has_held: bool) -> str:
     if not has_held:
         return ""
     lines = ["### What the held-out run showed", ""]
     for c in claims:
         if not c["held"]:
-            obs = "no value" if c["observed"] is None else f"{c['observed']:.4g}"
-            lines.append(f"- **Missed: {c['text']}** (threshold {c['op']} {c['value']}, observed {obs}).")
+            obs = "no value" if c["observed"] is None else _obs(c["observed"])
+            note = NOTES.get(c["id"], lambda _: "")(s)
+            lines.append(f"- **Missed: {c['text']}** (threshold {c['op']} {c['value']}, observed {obs}). {note}")
+    v = s["validation"]
+    lines.append(
+        f"- **Hand-written rules and a single risk score fall apart when the fraud pattern moves.** They cost "
+        f"{gbp(v['rules']['net_cost_per_1k'])} and {gbp(v['model_alone']['net_cost_per_1k'])} per 1,000 applications "
+        f"here, more than asking everyone ({gbp(v['ask_everyone']['net_cost_per_1k'])}): their triggers are the old "
+        f"pattern's. The Oracle, whose model learned from this world's own history month, cost "
+        f"{gbp(v['oracle']['net_cost_per_1k'])}."
+    )
     if len(lines) == 2:
         lines.append("- Every claim held.")
     return "\n".join(lines) + "\n"
