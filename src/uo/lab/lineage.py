@@ -68,7 +68,7 @@ def train(root: Path, tracking_uri: str | None = None) -> dict:
 
 def _log_mlflow(record: dict, uri: str) -> None:
     try:
-        import mlflow
+        import mlflow  # pyright: ignore[reportMissingImports]
     except ImportError:  # the lineage extra is optional; the study never needs it
         return
     mlflow.set_tracking_uri(uri)
